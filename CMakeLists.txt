@@ -66,7 +66,24 @@ cmake_path(ABSOLUTE_PATH CONTEXT_COMMAND BASE_DIRECTORY ${CMAKE_CURRENT_SOURCE_D
 add_custom_target(BuildContent
     COMMAND ${ABSOLUTE_CONTEXT_COMMAND} bentcher.tex
     WORKING_DIRECTORY ${CONTEXT_PROJECT}
-    COMMENT "Build Context document"
+    COMMENT "Build Context document. ABSOLUTE_CONTEXT_COMMAND = ${ABSOLUTE_CONTEXT_COMMAND}"
+)
+
+add_custom_target(BuildFailingExample
+    COMMAND ${ABSOLUTE_CONTEXT_COMMAND} second_paragraph_not_aligned_right_to_left
+    WORKING_DIRECTORY ${CONTEXT_PROJECT}
+    COMMENT "Build Context document that's the failing example."
+)
+add_custom_target(BuildFailingExampleVowels
+    COMMAND ${ABSOLUTE_CONTEXT_COMMAND} vowel_placement_and_letter_positioning
+    WORKING_DIRECTORY ${CONTEXT_PROJECT}
+    COMMENT "Build Context document that's the failing example."
+)
+
+add_custom_target(MakeContext
+    COMMAND ${ABSOLUTE_CONTEXT_COMMAND} --make
+    COMMAND ${MTXRUN_COMMAND} --script context
+    COMMENT "Make context after updating lmt files. ABSOLUTE_CONTEXT_COMMAND = ${ABSOLUTE_CONTEXT_COMMAND} \nMTXRUN_COMMAND = ${MTXRUN_COMMAND}"
 )
 
 # add_custom_target(
